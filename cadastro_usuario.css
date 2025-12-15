@@ -1,0 +1,319 @@
+/*
+ * Arquivo de Estilo Específico para a Página de Cadastro de Usuário
+ * Este arquivo herda as variáveis de tema do style.css principal.
+ */
+ /* estilos_tema.css */
+
+:root {
+    --cor-primaria: #FFA500;    /* Laranja Padrão (White Mode) */
+    --cor-fundo: #ffffff;
+    --cor-texto: #000000;       /* Cor do texto no modo claro */
+    --cor-footer: #FFA500;      /* NOVO: Cor do Footer no Modo Claro */
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+    margin: 0;
+    padding: 0;
+}
+
+/* Definição das variáveis de cor para o Dark Mode */
+body.dark-mode {
+    --cor-primaria: #FF8C00;    /* Laranja Escuro (Dark Mode) */
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-secundaria: #000000;
+    --cor-footer: #FF8C00;      /* NOVO: Cor do Footer no Modo Escuro (Cinza Escuro) */
+    --cor-borda-form: #FF8C00;
+}
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    
+    position: relative; 
+    text-align: center; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+
+    /* NOVO: Adiciona a linha de separação entre o H1 e o NAV/Menu */
+    border-bottom: 2px solid var(--cor-fundo); 
+}
+
+/* ESTILO DO CONTAINER (Para o formulário ficar centralizado) */
+.container {
+    /* Largura ideal para formulários longos, centralizado e com margem inferior para o footer fixo */
+    max-width: 600px;
+    margin: 20px auto 100px auto; 
+    padding: 20px;
+    
+    /* Cores e Sombra do Tema */
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Sombra um pouco mais forte */
+}
+/* NOVO: Estilo específico para o container no Dark Mode */
+body.dark-mode .container {
+    /* Define o estilo da borda: 2px, sólida, usando a cor laranja escura */
+    border: 2px solid var(--cor-borda-form);
+    box-shadow: 0 0 10px rgba(255, 140, 0, 0.5); /* Sombra opcional para destacar a borda */
+}
+/* Estilos gerais usando as variáveis */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+    margin: 0;
+    padding: 0;
+}
+/* cadastro_usuario.css */
+
+/* Aplica a cor primária (#FF8C00) aos rótulos no Dark Mode */
+body.dark-mode #form-cadastro label {
+    color: var(--cor-primaria); /* Deve resultar em #FF8C00 */
+    /* Garante que o texto seja claro no Dark Mode */
+    font-weight: bold; 
+}
+
+/* Estilização para o menu/header */
+/* Trecho do cadastro_usuario.css */
+header a {
+    color: var(--cor-fundo);
+    text-decoration: none;
+    margin-left: 20px;
+    text-align: center;
+}
+/* 2. NOVO BLOCO: Estilo do Botão de Tema (Canto Superior DIREITO) */
+.theme-button {
+    /* POSICIONAMENTO ABSOLUTO: Coloca no canto superior direito */
+    position: absolute; 
+    right: 20px; /* Distância da borda direita */
+    top: 50%; /* Coloca no centro vertical */
+    transform: translateY(-50%); /* Ajusta para centralização perfeita */
+
+    /* Estilos visuais */
+    background: none;
+    border: 2px solid var(--cor-fundo); 
+    color: var(--cor-fundo);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 10px; 
+    border-radius: 5px; 
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    transition: background-color 0.3s;
+    white-space: nowrap; 
+    z-index: 10; 
+}
+
+.theme-button i {
+    font-size: 20px;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+.menu { 
+    background-color: var(--cor-primaria);
+    padding: 10px 0;
+    text-align: center;
+    /* Use a variável para a cor do texto para ser consistente */
+    color: var(--cor-fundo); 
+}
+
+/* NOVO BLOCO: Estilizar os links (a) DENTRO do menu */
+.menu a {
+    /* Usamos a cor do fundo (que é branco ou preto) para que o texto
+       do link se destaque no fundo laranja (cor-primaria) */
+    color: var(--cor-fundo); 
+    text-decoration: none;
+    padding: 0 15px; /* Adiciona espaçamento horizontal entre os links */
+    font-weight: bold;
+    display: inline-block; /* Garante que o padding funcione corretamente */
+}
+
+.menu a:hover {
+    text-decoration: underline;
+    /* Poderia ser um hover para mudar a cor sutilmente */
+    /* color: var(--cor-secundaria); */ 
+}
+
+/* Estilo para Títulos */
+.container h1 {
+    color: var(--cor-primaria); /* Cor Laranja */
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+}
+
+/* ESTILO DO FORMULÁRIO (Para os inputs e labels) */
+#form-cadastro label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #000000;;
+}
+
+#form-cadastro input[type="text"],
+#form-cadastro input[type="date"],
+#form-cadastro input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box; 
+    /* Borda neutra, mas que se destaca um pouco */
+    border: 1px solid  #FF8C00;
+    border-radius: 4px;
+    background-color: var  #000000;;
+    color: var #000000;
+}
+
+/* Foco no Input (Destacar quando o usuário está digitando) */
+#form-cadastro input:focus {
+    border-color: var(--cor-primaria); /* Borda fica laranja ao focar */
+    outline: none; /* Remove o contorno padrão do navegador */
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5); /* Sombra suave laranja */
+}
+
+/* Estilo do Botão de Envio */
+#form-cadastro input[type="submit"] {
+    background-color: var(--cor-primaria); /* Laranja */
+    color: var(--cor-fundo); /* Branco/Preto */
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+    width: 100%; /* Ocupa a largura total */
+}
+
+#form-cadastro input[type="submit"]:hover {
+    background-color: #FF8C00; /* Laranja um pouco mais escuro no hover */
+}
+footer {
+    background-color: #FFA500;
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-top: 2px solid var(--cor-fundo);
+}
+/* cadastro_usuario.css */
+
+/* 1. Container para alinhar o campo de senha e o botão */
+.input-password-group {
+    position: relative; /* FUNDAMENTAL: Permite que o botão flutue */
+    display: flex;
+    margin-bottom: 15px;
+}
+
+/* 2. Garante que o input ocupe o espaço e não fique por baixo do botão */
+.input-password-group input[type="password"],
+.input-password-group input[type="text"] {
+    flex-grow: 1;
+    padding-right: 40px; /* Cria espaço para o ícone */
+}
+
+/* ... [Código CSS anterior] ... */
+
+/* 3. Estiliza e posiciona o botão de alternância (o ícone do olho) */
+.toggle-password {
+    position: absolute; 
+    right: 10px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: 18px;
+    
+    /* Cor Padrão (Modo Claro) */
+    color: #000000; /* Cor do ícone no Modo Claro (assumindo que o fundo é branco) */
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+/* NOVO: Regra específica para o Modo Escuro */
+body.dark-mode .toggle-password {
+    /* Cor que você solicitou para o Dark Mode: Laranja Escuro */
+    color: #FF8C00; 
+}
+
+.toggle-password:hover {
+    opacity: 1; 
+}
+/* --- ESTILIZAÇÃO ESPECÍFICA PARA O GRUPO CEP --- */
+
+/* 1. Estiliza o container para alinhar o campo e o botão */
+.cep-group {
+    display: flex; /* Habilita Flexbox */
+    gap: 10px; /* Espaçamento entre o campo e o botão */
+    margin-bottom: 15px; /* Adiciona margem abaixo do grupo */
+}
+
+/* 2. Garante que o campo de CEP use o espaço disponível */
+.cep-group input[type="text"] {
+    flex-grow: 1; /* Permite que o campo ocupe o espaço restante */
+    min-width: 0; /* Ajuda a evitar que o input cresça demais */
+}
+
+/* 3. Estiliza o botão de busca */
+.btn-buscar {
+    /* Cores do tema (Laranja no modo claro e escuro) */
+    background-color: var(--cor-primaria); 
+    color: var(--cor-texto); /* Usa a cor do texto do tema (branco no dark mode) */
+    
+    padding: 10px 15px; /* Espaçamento interno */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    
+    /* Garante que o botão não "estique" demais em telas grandes */
+    width: auto; 
+    
+    /* Transição suave para o hover */
+    transition: background-color 0.3s;
+}
+
+/* 4. Efeito de Hover */
+.btn-buscar:hover {
+    /* Cor de hover, usando a cor do dark mode para um efeito de escurecimento */
+    background-color: #FF8C00; 
+}
+/* NOVO: Regra para garantir a cor no Dark Mode também */
+body.dark-mode .btn-buscar {
+    background-color: var(--cor-primaria); /* Usará #FF8C00 do body.dark-mode */
+}
+/* Estilização para Alertas de Aviso */
+.alerta-aviso {
+    /* Cores de alerta (sugestão de amarelo/laranja) */
+    background-color: #fff3cd; 
+    color: #856404;           
+    border: 1px solid #ffeeba;
+    
+    /* Formatação da caixa */
+    padding: 15px;
+    margin: 20px auto;        
+    max-width: 450px;         
+    border-radius: 8px;       
+    text-align: center;
+    font-size: 1.1em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+.alerta-aviso strong {
+    font-weight: bold;
+    margin-right: 5px;
+}

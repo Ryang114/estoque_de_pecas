@@ -1,0 +1,93 @@
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    
+    /* Usa Flexbox para centralizar o H1 */
+    display: flex; 
+    justify-content: center; /* Centraliza o H1 */
+    align-items: center; 
+    position: relative; /* Essencial para o posicionamento ABSOLUTO dos botões */
+
+    border-bottom: 2px solid var(--cor-fundo); 
+}
+
+header h1 {
+    /* Permite que o h1 ocupe o espaço central */
+    flex-grow: 1; 
+    /* Centraliza o texto do h1 (mesmo que ele ocupe todo o centro) */
+    text-align: center;
+    /* Garante que o h1 não fique muito espremido pelos botões */
+    margin: 0; 
+}
+
+
+/* categorias.css */
+
+/* Importa as variáveis de tema e estilos gerais de produtos.css */
+/* É importante manter os estilos gerais consistentes com produtos.css */
+/* Aqui, vamos focar no layout de grade para os produtos */
+
+/* --- LAYOUT DE PRODUTOS POR CATEGORIA --- */
+
+/* Contêiner que agrupa todos os cards de produto na página de categoria */
+.products-grid {
+    display: grid;
+    /* Define o layout de colunas: 4 colunas em telas grandes, com ajuste automático */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; /* Espaço entre os cards */
+    padding: 20px;
+    margin: 30px 0;
+}
+
+/* Garante que o product-card use os estilos já definidos em produtos.css */
+/* O product-card herdará as cores e transições do tema (dark/light mode) */
+.product-card {
+    /* Não é necessário redefinir, mas serve como lembrete de que a classe principal é esta */
+    background-color: var(--cor-fundo); 
+    border: 1px solid var(--cor-texto); 
+    /* Adicione um estilo de foco ao passar o mouse, se desejar */
+}
+
+/* Título da página de categoria (Celulares, PCs, etc.) */
+.category-title {
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2.2em;
+}
+
+/* Subtítulo ou descrição da categoria */
+.category-description {
+    text-align: center;
+    font-style: italic;
+    color: var(--cor-texto);
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+/* --- RESPONSIVIDADE DA GRADE --- */
+
+@media (max-width: 1024px) {
+    /* Em tablets, mostra 3 colunas */
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Em dispositivos menores, mostra 2 colunas */
+    .products-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Em celulares, mostra 1 coluna */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

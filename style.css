@@ -1,0 +1,395 @@
+/* estilos_tema.css */
+
+/* Definição das variáveis de cor Padrão (White Mode) */
+:root {
+    --cor-primaria: #FFA500;    /* Laranja Padrão (White Mode) */
+    --cor-segundaria:red;
+    --cor-fundo: #ffffff;
+    --cor-texto: #000000;       /* Cor do texto no modo claro */
+    --cor-footer: #FFA500;      /* NOVO: Cor do Footer no Modo Claro */
+}
+/* Estilos gerais usando as variáveis */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+    margin: 0;
+    padding: 0;
+}
+/* Definição das variáveis de cor para o Dark Mode */
+body.dark-mode {
+    --cor-primaria: #FF8C00;    /* Laranja Escuro (Dark Mode) */
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-secundaria: red; 
+    --cor-footer: #FF8C00;      /* NOVO: Cor do Footer no Modo Escuro (Cinza Escuro) */
+}
+
+/* 1. ESTILO DO HEADER E POSICIONAMENTO */
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    
+    /* Usa Flexbox para centralizar o H1 */
+    display: flex; 
+    justify-content: center; /* Centraliza o H1 */
+    align-items: center; 
+    position: relative; /* Essencial para o posicionamento ABSOLUTO dos botões */
+
+    border-bottom: 2px solid var(--cor-fundo); 
+}
+
+header h1 {
+    /* Permite que o h1 ocupe o espaço central */
+    flex-grow: 1; 
+    /* Centraliza o texto do h1 (mesmo que ele ocupe todo o centro) */
+    text-align: center;
+    /* Garante que o h1 não fique muito espremido pelos botões */
+    margin: 0; 
+}
+
+/* 2. ESTILO DO BOTÃO DE TEMA (Canto Superior DIREITO) */
+.theme-button {
+    /* POSICIONAMENTO ABSOLUTO: Coloca no canto superior direito */
+    position: absolute; 
+    right: 20px; /* Distância da borda direita */
+    top: 50%; /* Coloca no centro vertical */
+    transform: translateY(-50%); /* Ajusta para centralização perfeita */
+
+    /* Estilos visuais */
+    background: none;
+    border: 2px solid var(--cor-fundo); 
+    color: var(--cor-fundo);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 10px; 
+    border-radius: 5px; 
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    transition: background-color 0.3s;
+    white-space: nowrap; 
+    z-index: 10; 
+}
+
+.theme-button i {
+    font-size: 20px;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+
+/* 3. ESTILO DO ÍCONE DE LOGIN/MENU (Canto Superior ESQUERDO) */
+.login-icon {
+    /* POSICIONAMENTO ABSOLUTO: Coloca no canto superior esquerdo */
+    position: absolute; 
+    left: 20px; /* Distância da borda esquerda */
+    top: 50%; /* Coloca no centro vertical */
+    transform: translateY(-50%); /* Ajusta para centralização perfeita */
+    
+    /* Estilos visuais */
+    display: flex; 
+    align-items: center; 
+    border: 2px solid var(--cor-fundo); 
+    padding: 5px 10px; 
+    border-radius: 5px; 
+    text-decoration: none; 
+    font-weight: bold;
+    color: var(--cor-fundo); 
+    transition: background-color 0.3s;
+    z-index: 10; 
+}
+
+/* Regra para espaçamento entre o ícone e o texto */
+.login-icon .fas {
+    font-size: 20px; 
+    margin-right: 8px;
+}
+
+/* Efeito ao passar o mouse */
+.login-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+    cursor: pointer;
+}
+/* Adicionado para centralizar o botão "Ver Produtos" */
+.welcome-section {
+    text-align: center;
+}
+.welcome-section h2 {
+   color: var(--cor-primaria);
+    text-align: center;
+    padding: 50px 20px;
+}
+.welcome-section p {
+    text-align: center;
+    font-size: 18px;
+    margin-top: -20px;
+    color: var(--cor-texto);
+}
+.category-card{
+    text-align: center;
+}
+.featured-categories h2 {
+    text-align: center;
+    color: var(--cor-primaria);
+}
+.category-card h3{
+    text-align: center;
+    color: var(--cor-primaria);
+} 
+.category-card p{
+    text-align: center;
+    border-bottom: 1px solid var(--cor-texto); /* CORRIGIDO: Linha visível */
+    display: inline-block; /* CORRIGIDO: Linha com largura do texto */
+    padding-bottom: 3px; /* Espaço entre texto e linha */
+}
+
+/* NOVO: Estilo para transformar links "Ver mais" em botões */
+.category-card a {
+    display: inline-block; /* Necessário para aplicar padding e largura */
+    background-color: var(--cor-primaria); /* Background: Laranja que se adapta ao tema */
+    color: #ffffff; /* Cor do texto branca para alto contraste */
+    text-decoration: none; /* Remove o sublinhado */
+    padding: 8px 15px; /* Espaçamento interno */
+    border-radius: 5px; /* Cantos arredondados */
+    font-weight: bold; /* Texto em negrito */
+    margin-top: 10px; /* Espaço para separar do parágrafo */
+    transition: background-color 0.3s; /* Transição suave de cor */
+}
+
+.category-card a:hover {
+    /* Efeito ao passar o mouse: um tom um pouco mais escuro de laranja */
+    background-color: #e59400; 
+}
+/* Estilo para Botões de Chamada à Ação (Ver Produtos, Quero Revender) */
+.cta-button {
+    display: inline-block; /* Permite aplicar padding, largura e ser centralizado pelo pai */
+    background-color: var(--cor-primaria); /* Background: Laranja que se adapta ao tema */
+    color: #ffffff; /* Cor do texto branca para alto contraste */
+    text-decoration: none; /* Remove o sublinhado */
+    padding: 10px 20px; /* Espaçamento interno */
+    border-radius: 8px; /* Cantos arredondados */
+    font-weight: bold; /* Texto em negrito */
+    margin-top: 15px; /* Espaço para separar do parágrafo */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+.cta-button:hover {
+    background-color: #e59400; /* Efeito ao passar o mouse */
+    transform: translateY(-2px); /* Efeito de elevação */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+
+}
+
+/* Estilos para a Seção de Chamada para Revenda (Resell CTA) */
+.resell-cta {
+    text-align: center; /* CORRIGIDO: Centraliza o botão e o texto */
+    padding: 30px 20px;
+}
+
+.resell-cta h2 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+
+.resell-cta p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: var(--cor-texto);
+}
+
+.why-us h2 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+}
+.why-us ol {
+   text-align: center;
+}
+
+
+
+
+/* ---------------------------------------------------- */
+/* Estilos do Menu, Footer e outros           */
+/* ---------------------------------------------------- */
+
+header a {
+    color: var(--cor-fundo);
+    text-decoration: none;
+    margin-left: 20px;
+    text-align: center;
+}
+.menu { 
+    background-color: var(--cor-primaria);
+    padding: 10px 0;
+    text-align: center;
+    color: var(--cor-fundo); 
+}
+
+.menu a {
+    color: var(--cor-fundo); 
+    text-decoration: none;
+    padding: 0 15px; 
+    font-weight: bold;
+    display: inline-block; 
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+footer {
+   background-color: var(--cor-footer); 
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 10px;
+    bottom: 0;
+    width: 100%;
+    border-top: 2px solid var(--cor-fundo);
+}
+
+.minha-foto {
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 2px solid var(--cor-fundo); 
+    display: block; 
+    margin: 5px auto; 
+}
+
+.footer-desenvolvedor {
+    border-bottom: 1px solid var(--cor-fundo); 
+    padding-bottom: 10px; 
+    margin-bottom: 10px;
+}
+
+.social-links {
+    margin: 10px 0; 
+    text-align: center; 
+    display: block; 
+}
+
+.social-links a {
+    color: var(--cor-fundo);    
+    font-size: 35px;            
+    margin: 0 8px;              
+    text-decoration: none;      
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--cor-secundaria);
+}
+.container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: var(--cor-secundaria);
+    border-radius: 8px;
+}
+
+/* ---------------------------------------------------- */
+/* 4. MEDIA QUERIES PARA RESPONSIVIDADE (max-width: 600px) */
+/* ---------------------------------------------------- */
+
+@media (max-width: 600px) {
+    
+    /* 1. Ajustes Gerais no Cabeçalho */
+    header {
+        /* Aumenta o padding para telas pequenas */
+        padding: 15px 10px; 
+        /* Alinha o conteúdo para dar espaço aos botões e ao título */
+        justify-content: space-between; 
+        height: 60px; /* Altura fixa */
+    }
+
+    /* 2. Posicionamento e Redução dos Botões do Cabeçalho */
+    
+    /* Botão de Tema */
+    .theme-button {
+        position: absolute; 
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 5px; 
+        font-size: 12px;
+    }
+    .theme-button span {
+        /* Oculta o texto "Modo Claro" para economizar espaço */
+        display: none; 
+    }
+    
+    /* Ícone de Login */
+    .login-icon {
+        position: absolute; 
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 5px; 
+    }
+    .login-icon span {
+        /* Oculta o texto "Acessar Conta" (SÓ FUNCIONA COM O AJUSTE NO HTML) */
+        display: none; 
+    }
+    .login-icon .fas {
+        margin-right: 0; 
+    }
+    
+    /* H1 (Título Principal) */
+    header h1 {
+        /* Usando posicionamento absoluto para centralização garantida */
+        position: absolute; 
+        left: 50%; 
+        transform: translateX(-50%); /* Centraliza perfeitamente no meio horizontal */
+        
+        /* Define a largura máxima, deixando 80px de espaço para cada botão lateral (total 160px) */
+        width: calc(100% - 160px); 
+        
+        text-align: center;
+        font-size: 1.2em; 
+        margin: 0;
+        white-space: normal; /* Permite que o texto quebre linha se necessário */
+    }
+    
+    /* 3. Menu de Navegação */
+    .menu a {
+        /* Torna os links em blocos verticais para melhor toque */
+        display: block; 
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+    }
+    
+    /* Remove a barra vertical de separação */
+    .menu a:last-child {
+        border-bottom: none;
+    }
+    
+    /* 4. Layout de Categorias */
+    .category-grid {
+        /* Transforma as colunas em uma única coluna vertical */
+        grid-template-columns: 1fr; 
+    }
+    
+    .category-card {
+        margin-bottom: 20px;
+    }
+
+    /* 5. Seção Por que escolher a A-Z? */
+    .why-us ul {
+        padding-left: 20px; /* Garante que os pontos de lista sejam visíveis */
+    }
+    
+    /* 6. Rodapé */
+    .footer-desenvolvedor h3,
+    .footer-desenvolvedor strong {
+        font-size: 1em;
+    }
+    
+}

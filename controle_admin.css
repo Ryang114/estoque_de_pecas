@@ -1,0 +1,322 @@
+/*
+ * Arquivo: controle_admin.css
+ * Contém estilos específicos para as páginas de controle (Usuários e Pedidos).
+ */
+
+/* Estilo do Conteúdo Principal (A caixa onde fica a tabela) */
+/* Usa var(--cor-fundo) e var(--cor-texto) para se adaptar ao Dark Mode */
+.dashboard-content { 
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: var(--cor-fundo); 
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.dark-mode .dashboard-content {
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* --- Tabela de Usuários e Pedidos --- */
+.user-table, .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+.user-table th, .user-table td, .order-table th, .order-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+.user-table th, .order-table th {
+    background-color: #f0f0f0; 
+    color: #333; 
+    font-weight: bold;
+}
+.dark-mode .user-table td, .dark-mode .order-table td { border-color: #444; }
+.dark-mode .user-table th, .dark-mode .order-table th { 
+    background-color: #3a3a3a; 
+    color: #e0e0e0; 
+}
+
+
+/* --- Estilos para Status (Pedidos) --- */
+.status { 
+    display: inline-block; 
+    padding: 4px 8px; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    font-size: 0.8em; 
+    text-transform: uppercase; 
+}
+.status-pendente { background-color: #ffc107; color: #333; }
+.status-enviado { background-color: #17a2b8; color: white; }
+.status-entregue { background-color: #28a745; color: white; }
+.status-cancelado { background-color: #dc3545; color: white; }
+
+/* --- Estilos Comuns para Ações/Botões (Usando cor primária) --- */
+.acao { 
+    padding: 6px 10px; 
+    margin-right: 5px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 0.85em; 
+    transition: background-color 0.3s; 
+}
+/* Visualizar/Detalhes */
+.visualizar { background-color: #007bff; color: white; } 
+.visualizar:hover { background-color: #0056b3; }
+/* Editar/Adicionar (Usando a cor primária LARANJA) */
+.editar { 
+    background-color: var(--cor-primaria); /* Laranja do site */
+    color: white; 
+} 
+.editar:hover { background-color: #FF8C00; }
+/* Excluir */
+.excluir { background-color: #dc3545; color: white; }
+.excluir:hover { background-color: #c82333; }
+
+/* Mensagens de Notificação no Admin */
+.notification-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+}
+.notification-message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.notification-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+footer {
+    position: fixed;        /* Posiciona o footer em relação à Viewport (tela) */
+    bottom: 0;              /* Gruda ele na parte de baixo */
+    left: 0;                /* Alinha-o à esquerda */
+    width: 100%;            /* Ocupa toda a largura da tela */
+    z-index: 100;           /* Garante que ele fique sobre outros elementos */
+    /* ... (outras propriedades de cor/padding) ... */
+}
+/* ================================================================= */
+/* Estilos do Botão Dark Mode (Adicionar ao style.css) */
+/* ================================================================= */
+
+.toggle-theme-btn {
+    /* Estilização base do botão */
+    background: var(--cor-primaria); /* Usará o laranja primário */
+    color: white; /* Cor do ícone/texto, para garantir contraste */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre o ícone e o texto */
+    transition: background-color 0.3s;
+}
+
+.toggle-theme-btn:hover {
+    background-color: #e09500; /* Um laranja um pouco mais escuro no hover */
+}
+
+/* Lógica para troca de Ícone (Lua vs. Sol) */
+
+/* Por padrão, esconde o ícone do Sol (fa-sun) */
+.toggle-theme-btn .fa-sun {
+    display: none;
+}
+
+/* Quando o <body> tem a classe 'dark-mode' */
+body.dark-mode .toggle-theme-btn {
+    /* Usa a cor primária do Dark Mode (#FF8C00) */
+    background: var(--cor-primaria); 
+    color: var(--cor-texto); /* Branco do Dark Mode */
+}
+
+body.dark-mode .toggle-theme-btn .fa-moon {
+    display: none; /* Esconde a Lua no Dark Mode */
+}
+
+body.dark-mode .toggle-theme-btn .fa-sun {
+    display: inline-block; /* Mostra o Sol no Dark Mode */
+}
+/* ================================================================= */
+/* Estilos do Botão Dark Mode (Adicionar ao style.css) */
+/* ================================================================= */
+
+.toggle-theme-btn {
+    /* Estilização base do botão */
+    background: var(--cor-primaria); /* Usará o laranja primário */
+    color: white; /* Cor do ícone/texto, para garantir contraste */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre o ícone e o texto */
+    transition: background-color 0.3s;
+}
+
+.toggle-theme-btn:hover {
+    background-color: #e09500; /* Um laranja um pouco mais escuro no hover */
+}
+
+/* Lógica para troca de Ícone (Lua vs. Sol) */
+
+/* Por padrão, esconde o ícone do Sol (fa-sun) */
+.toggle-theme-btn .fa-sun {
+    display: none;
+}
+
+/* Quando o <body> tem a classe 'dark-mode' */
+body.dark-mode .toggle-theme-btn {
+    /* Usa a cor primária do Dark Mode (#FF8C00) */
+    background: var(--cor-primaria); 
+    color: var(--cor-texto); /* Branco do Dark Mode */
+}
+
+body.dark-mode .toggle-theme-btn .fa-moon {
+    display: none; /* Esconde a Lua no Dark Mode */
+}
+
+body.dark-mode .toggle-theme-btn .fa-sun {
+    display: inline-block; /* Mostra o Sol no Dark Mode */
+}
+/* ... Restante do controle_admin.css ... */
+
+/* --- Tabela de Usuários e Pedidos --- */
+.user-table th, .user-table td, .order-table th, .order-table td {
+    /* ... */
+    border: 1px solid var(--cor-borda); /* Usa a nova variável de borda */
+    /* ... */
+}
+
+/* ================================================================= */
+/* Estilos do Botão Dark Mode */
+/* ================================================================= */
+
+.toggle-theme-btn {
+    /* Estilização base do botão */
+    background: var(--cor-primaria); 
+    color: white; 
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    transition: background-color 0.3s;
+}
+
+.toggle-theme-btn:hover {
+    background-color: #e09500; /* Um laranja um pouco mais escuro no hover */
+}
+
+/* Lógica para troca de Ícone (Lua vs. Sol) */
+
+/* Por padrão, esconde o ícone do Sol (fa-sun) */
+.toggle-theme-btn .fa-sun {
+    display: none;
+}
+
+/* Quando o <body> tem a classe 'dark-mode' */
+body.dark-mode .toggle-theme-btn {
+    background: var(--cor-primaria); /* Usará o #FF8C00 */
+    color: var(--cor-texto); /* Branco */
+}
+
+body.dark-mode .toggle-theme-btn .fa-moon {
+    display: none; /* Esconde a Lua no Dark Mode */
+}
+
+body.dark-mode .toggle-theme-btn .fa-sun {
+    display: inline-block; /* Mostra o Sol no Dark Mode */
+}
+/* ... Restante do controle_admin.css ... */
+/* estilos_tema.css / style.css */
+
+/* Definição das variáveis de cor Padrão (White Mode) */
+:root {
+    --cor-primaria: #FFA500;    /* Laranja Padrão (White Mode) */
+    --cor-segundaria: red;
+    --cor-fundo: #ffffff;
+    --cor-texto: #000000;       /* Cor do texto no modo claro */
+    --cor-borda: #ddd;          /* Borda/Linhas no modo claro */
+    --cor-footer: #FFA500;      /* Cor do Footer no Modo Claro */
+}
+
+/* Estilos gerais usando as variáveis */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    /* ESSENCIAL: Transição suave para a mudança de tema */
+    transition: background-color 0.3s, color 0.3s; 
+    margin: 0;
+    padding: 0;
+    /* (Se estiver usando Flexbox para Sticky Footer, adicione aqui:) */
+    /* display: flex; flex-direction: column; min-height: 100vh; */
+}
+/* Estilo para o <main> no caso de Sticky Footer */
+/* main.container { flex-grow: 1; } */
+
+
+/* Definição das variáveis de cor para o Dark Mode */
+body.dark-mode {
+    --cor-primaria: #FF8C00;    /* Laranja Escuro (Dark Mode) */
+    --cor-fundo: #1a1a1a;       /* Fundo bem escuro */
+    --cor-texto: #ffffff;
+    --cor-secundaria: #ff5050; 
+    --cor-borda: #444;          /* Borda/Linhas no modo escuro */
+    --cor-footer: #333;         /* Cor do Footer no Modo Escuro */
+}
+
+/* 1. ESTILO DO HEADER E POSICIONAMENTO */
+/* ... mantenha o restante do seu style.css ... */
+/* No seu style.css */
+
+/* ... (outras variáveis e estilos) ... */
+
+/* ------------------------------------------------ */
+/* ESTILOS DO FOOTER */
+/* ------------------------------------------------ */
+
+footer {
+    /* Fundo: Usa a cor laranja padrão no Light Mode */
+    background-color: var(--cor-footer); 
+    
+    /* Texto: Usa a cor de fundo do tema principal (geralmente branco para contrastar com o laranja) */
+    color: var(--cor-fundo); 
+    
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 0.9em;
+    width: 100%;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura */
+    
+    /* Transição suave de cores */
+    transition: background-color 0.3s, color 0.3s;
+}
+/* Adicione isso ao final do seu style.css */
+body.dark-mode footer {
+    /* Fundo Laranja Escuro (já definido na variável --cor-footer) */
+    /* Força o texto para preto, para contraste máximo com o laranja */
+    color: #000000; 
+}

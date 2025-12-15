@@ -1,0 +1,238 @@
+/* estilos_tema.css */
+
+/* Definição das variáveis de cor Padrão (White Mode) */
+:root {
+    --cor-primaria: #FFA500;    /* Laranja Padrão (White Mode) */
+    --cor-fundo: #ffffff;
+    --cor-texto: #000000;       /* Cor do texto no modo claro */
+    --cor-footer: #FFA500;      /* NOVO: Cor do Footer no Modo Claro */
+}
+
+/* Definição das variáveis de cor para o Dark Mode */
+body.dark-mode {
+    --cor-primaria: #FF8C00;    /* Laranja Escuro (Dark Mode) */
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-secundaria: #000000;
+    --cor-footer: #FF8C00;      /* NOVO: Cor do Footer no Modo Escuro (Cinza Escuro) */
+    --cor-borda-form: #FF8C00;
+}
+
+/* Estilos gerais usando as variáveis */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s; /* Transição suave */
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilização para o menu/header (Com tema) */
+/* login.css */
+
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    
+    position: relative; 
+    text-align: center; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+
+    /* Linha que separa o header do menu */
+    border-bottom: 2px solid var(--cor-fundo); /* <<-- ADICIONE ESTA LINHA */
+}
+/* Estilização para o botão de tema no header */
+.theme-button {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    background: none;
+    border: 2px solid var(--cor-fundo); 
+    color: var(--cor-fundo);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s;
+    
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+
+.theme-button i {
+    font-size: 16px;
+}
+
+/* Estilização para a navegação */
+.menu { 
+    background-color: var(--cor-primaria);
+    padding: 10px 0;
+    text-align: center;
+    color: var(--cor-fundo); 
+}
+
+.menu a {
+    color: var(--cor-fundo); 
+    text-decoration: none;
+    padding: 0 15px; 
+    font-weight: bold;
+    display: inline-block; 
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* ESTILO DO CONTAINER (Para o formulário ficar centralizado) */
+.container {
+    max-width: 400px;
+    margin: 50px auto 100px auto; 
+    padding: 20px;
+    
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-primaria); 
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.container h1 {
+    text-align: center;
+    color: var(--cor-primaria); 
+    margin-bottom: 30px;
+}
+
+/* Estilo do Formulário */
+#form-login label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--cor-texto);
+}
+
+/* Estilo dos campos de Input (Email e Senha) */
+#form-login input[type="email"],
+#form-login input[type="password"],
+#form-login input[type="text"] { /* <<-- ADICIONE ESTA LINHA */
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box; 
+    border: 1px solid var(--cor-primaria);
+    border-radius: 4px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* Foco no Input (Destacar quando o usuário está digitando) */
+#form-login input:focus {
+    border-color: var(--cor-primaria); 
+    outline: none; 
+    box-shadow: 0 0 5px rgba(255, 165, 0, 0.5); 
+}
+
+/* Estilo do Botão de Envio */
+#form-login input[type="submit"] {
+    background-color: var(--cor-primaria); 
+    color: var(--cor-fundo); 
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+    width: 100%; 
+    font-weight: bold;
+}
+
+#form-login input[type="submit"]:hover {
+    background-color: var(--cor-secundaria); /* Usa a cor secundária (vermelho) no hover */
+}
+
+/* Link de Cadastro */
+.link-cadastro {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--cor-texto);
+}
+
+.link-cadastro a {
+    color: var(--cor-primaria); /* Link em cor Laranja */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.link-cadastro a:hover {
+    color: var(--cor-secundaria); /* Muda para a cor secundária no hover */
+    text-decoration: underline;
+}
+
+/* Estilo do Footer */
+footer {
+    background-color: var(--cor-footer); 
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    border-top: 2px solid var(--cor-fundo);
+}
+
+/* --- Estilos para o Campo de Senha com Ícone de Visibilidade --- */
+
+/* 1. Container para alinhar o campo de senha e o botão */
+.input-password-group {
+    position: relative; /* FUNDAMENTAL: Permite que o botão flutue */
+    display: flex;
+    margin-bottom: 15px; /* Adiciona espaçamento após o grupo */
+}
+
+/* 2. Garante que o input ocupe o espaço e crie uma área para o botão */
+.input-password-group input[type="password"],
+.input-password-group input[type="text"] {
+    flex-grow: 1;
+    padding-right: 40px; /* Cria espaço extra para o ícone */
+    margin-bottom: 0; /* Remove margem padrão que conflita com o grupo */
+}
+
+/* 3. Estiliza e posiciona o botão de alternância (o ícone do olho) */
+.toggle-password {
+    position: absolute; 
+    right: 10px; /* Posiciona à direita do campo */
+    top: 50%; /* Alinha verticalmente ao centro */
+    transform: translateY(-50%);
+    
+    background: none;
+    border: none;
+    color: var(--cor-primaria); /* Cor do ícone */
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    
+    /* Z-index alto para garantir que o botão esteja acima do input */
+    z-index: 10; 
+    
+    /* Para remover o contorno ao focar no botão */
+    outline: none; 
+}
+
+.toggle-password:hover {
+    opacity: 1; 
+}

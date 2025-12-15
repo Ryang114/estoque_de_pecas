@@ -1,0 +1,254 @@
+/*
+ * -----------------------------------------------------------------
+ * dashboard.css - Estilos específicos para o Painel Administrativo
+ * -----------------------------------------------------------------
+ */
+
+/* =================================================================
+ * ESTILOS GERAIS DA ADMIN (Usam as variáveis de cor de produtos.css)
+ * ================================================================= */
+
+/* Cabeçalho H1 do Dashboard */
+header h1 {
+    font-size: 1.8em;
+    padding: 5px 0;
+}
+
+/* Container principal para centralizar o conteúdo */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Títulos das Seções */
+h2 {
+    color: var(--cor-primaria);
+    border-bottom: 2px solid var(--cor-texto);
+    padding-bottom: 5px;
+    margin-top: 40px;
+}
+
+/* =================================================================
+ * NAVEGAÇÃO SECUNDÁRIA (Menu Admin)
+ * ================================================================= */
+
+nav {
+    background-color: #333;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    margin: 0 5px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: var(--cor-primaria); /* Cor laranja do tema */
+}
+
+/* Botão Sair */
+.logout-btn {
+    background-color: #dc3545; /* Vermelho padrão para ações de sair */
+    border-radius: 4px;
+    padding: 8px 15px;
+}
+
+.logout-btn:hover {
+    background-color: #c82333;
+}
+
+/* =================================================================
+ * ESTILOS PARA CAIXAS DE INFORMAÇÃO E LINKS RÁPIDOS
+ * ================================================================= */
+
+/* Links de Ações Rápidas */
+.admin-links {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: var(--cor-fundo); /* Fundo da página */
+    border: 1px solid var(--cor-texto);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-links ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Permite quebrar em telas menores */
+}
+
+.admin-links a {
+    display: block;
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo); /* Texto claro no botão laranja */
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: opacity 0.3s;
+    min-width: 180px;
+}
+
+.admin-links a:hover {
+    opacity: 0.9;
+    /* O hover já usa o background primário, então só escurecemos um pouco */
+}
+
+/* =================================================================
+ * ESTILOS PARA FORMULÁRIOS E TABELAS (Gerenciamento)
+ * ================================================================= */
+
+/* Tabela Padrão (Usada em Gerenciar Produtos/Usuários) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9em;
+}
+
+th, td {
+    border: 1px solid var(--cor-texto);
+    padding: 12px 8px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    font-weight: bold;
+}
+
+/* Listras para facilitar a leitura */
+tr:nth-child(even) {
+    background-color: rgba(var(--cor-texto-rgb), 0.05); /* Uma cor clara baseada no texto */
+}
+
+/* Ações (botões na tabela) */
+.acao {
+    text-decoration: none;
+    padding: 5px 10px;
+    margin: 2px;
+    border-radius: 3px;
+    display: inline-block;
+    font-size: 0.85em;
+}
+
+.visualizar { background-color: #007bff; color: white; }
+.editar { background-color: #ffc107; color: #333; }
+.excluir { background-color: #dc3545; color: white; }
+
+.visualizar:hover, .editar:hover, .excluir:hover {
+    opacity: 0.8;
+}
+
+/* Estilos de Alerta/Mensagem */
+.mensagem-sucesso { 
+    color: green; 
+    background-color: #d4edda; 
+    border: 1px solid #c3e6cb; 
+    padding: 10px; 
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+.mensagem-erro { 
+    color: red; 
+    background-color: #f8d7da; 
+    border: 1px solid #f5c6cb; 
+    padding: 10px; 
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+/* Estilos de Dark Mode (Ajustes finos para a tabela no modo escuro) */
+body.dark-mode th {
+    background-color: var(--cor-primaria); /* Deve ser o laranja escuro */
+}
+
+body.dark-mode table {
+    border-color: var(--cor-texto); /* Borda branca no modo escuro */
+}
+
+/* =================================================================
+ * 4. CORREÇÃO DO GRÁFICO (EVITAR LOOP INFINITO)
+ * ================================================================= */
+
+.chart-container {
+    /* Altura baseada na largura (aspect ratio de 100/60) para dar uma altura física */
+    position: relative;
+    width: 100%;
+    padding-bottom: 60%; /* Tente 60% para uma boa altura, ajuste se necessário */
+    height: 0; 
+    overflow: hidden;
+    margin-bottom: 40px; /* Espaço após o gráfico */
+}
+
+/* O Canvas deve ocupar 100% da área definida pelo padding-bottom */
+.chart-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* =================================================================
+ * 5. MEDIA QUERIES (Ajustes para Telas Pequenas)
+ * ================================================================= */
+
+@media (max-width: 768px) {
+    /* 1. Ajuste do Cabeçalho e Títulos */
+    header h1 {
+        font-size: 1.4em;
+        text-align: center;
+        padding-bottom: 10px;
+    }
+
+    /* 2. Navegação (Links do Menu) */
+    nav {
+        padding: 5px;
+    }
+    nav a {
+        display: block; /* Cada link ocupa uma linha inteira */
+        margin: 5px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    /* 3. Ações Rápidas (Transforma em lista vertical) */
+    .admin-links ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .admin-links a {
+        min-width: unset; /* Remove a largura mínima para se ajustar ao container */
+    }
+
+    /* 4. Ajuste da Tabela (Permite rolagem horizontal) */
+    .container {
+        padding: 0 10px; /* Reduz o padding lateral */
+    }
+    
+    table {
+        display: block; 
+        overflow-x: auto; /* Adiciona barra de rolagem horizontal se necessário */
+        white-space: nowrap; 
+    }
+    
+    /* 5. Ajuste do Gráfico em telas muito pequenas */
+    .chart-container {
+        padding-bottom: 80%; /* Aumenta um pouco a altura em celulares para melhor visualização */
+    }
+}

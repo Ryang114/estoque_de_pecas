@@ -1,0 +1,318 @@
+/* produtos.css */
+
+/* --- VARIÁVEIS DE TEMA (Do login.css) --- */
+:root {
+    --cor-primaria: #FFA500;    /* Laranja Padrão (White Mode) */
+    --cor-fundo: #ffffff;
+    --cor-texto: #000000;       /* Cor do texto no modo claro */
+    --cor-footer: #FFA500;      /* Cor do Footer no Modo Claro */
+    --cor-secundaria: #000000;  /* Para hover/destaque */
+}
+
+body.dark-mode {
+    --cor-primaria: #FF8C00;    /* Laranja Escuro (Dark Mode) */
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-secundaria: #FF8C00;  /* Reutilizando cor primária ou cinza para escuro */
+    --cor-footer: #FF8C00;      /* Cor do Footer no Modo Escuro */
+}
+
+/* --- ESTILOS GERAIS E BODY --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: background-color 0.3s, color 0.3s; 
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    padding: 15px 20px;
+    
+    /* Usa Flexbox para centralizar o H1 */
+    display: flex; 
+    justify-content: center; /* Centraliza o H1 */
+    align-items: center; 
+    position: relative; /* Essencial para o posicionamento ABSOLUTO dos botões */
+
+    border-bottom: 2px solid var(--cor-fundo); 
+}
+
+header h1 {
+    /* Permite que o h1 ocupe o espaço central */
+    flex-grow: 1; 
+    /* Centraliza o texto do h1 (mesmo que ele ocupe todo o centro) */
+    text-align: center;
+    /* Garante que o h1 não fique muito espremido pelos botões */
+    margin: 0; 
+}
+
+
+
+/* Título <h1> no Header */
+header h1 {
+    color: var(--cor-fundo);
+}
+
+/* Botão de Tema */
+.theme-button {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 2px solid var(--cor-fundo); 
+    color: var(--cor-fundo);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+}
+
+/* --- ESTILOS DA NAVEGAÇÃO (Tag: <nav class="menu">) --- */
+.menu { 
+    background-color: var(--cor-primaria);
+    padding: 10px 0;
+    text-align: center;
+    color: var(--cor-fundo); 
+}
+
+.menu a {
+    color: var(--cor-fundo); 
+    text-decoration: none;
+    padding: 0 15px; 
+    font-weight: bold;
+    display: inline-block; 
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+/* --- ESTILOS DO CONTEÚDO PRINCIPAL (<h1> Conheça nossos produtos) --- */
+
+/* Este H1 está fora de qualquer container, então o estiliza diretamente */
+h1 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin: 40px 0;
+    padding: 0 20px;
+}
+
+
+/* --- ESTILOS DO FOOTER (Tag: <footer>) --- */
+footer {
+    background-color: var(--cor-footer); 
+    color: var(--cor-fundo);
+    text-align: center;
+    padding: 10px;
+    bottom: 0;
+    width: 100%;
+    border-top: 2px solid var(--cor-fundo);
+}
+/* --- ESTILOS DO CONTAINER PRINCIPAL (CONTEÚDO) --- */
+
+.container {
+    max-width: 1200px; /* Mais largo para acomodar o carrossel */
+    padding: 20px;
+    margin: 50px auto 100px auto; 
+    border: none !important; 
+    box-shadow: none !important;
+}
+
+/* --- ESTILOS DO CARD DE PRODUTO INDIVIDUAL --- */
+.product-card {
+    background-color: var(--cor-fundo); 
+    border: 1px solid var(--cor-primaria);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-image {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+/* ... (Inclua os estilos de .product-title, .product-price e .add-to-cart que já discutimos) ... */
+.historia-empresa {
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.historia-empresa h2 {
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 15px;
+    
+}
+.historia-empresa h3 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.historia-empresa p {
+        line-height: 1.6;
+        color: var(--cor-texto);
+        text-align: center;
+}
+.forma-contato {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.forma-contato h2 {
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 15px;
+}
+.forma-contato p {
+    line-height: 1.6;
+    color: var(--cor-texto);
+    text-align: center;
+}
+.intro-contato {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.info-contato {
+    margin-top: 20px;
+}
+.info-contato h2 {
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 15px;
+}
+.info-contato p{
+    text-align: center;
+}
+.info-contato form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.info-contato form h1{
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+.form-contato h2 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+}
+.fale-conosco {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--cor-fundo);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.fale-conosco h2 {
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 15px;
+}
+/* --- ESTILOS DO CARROSSEL (Para exibição dinâmica) --- */
+
+.carousel-container {
+    position: relative; 
+    max-width: 1100px; 
+    margin: 0 auto;
+    overflow: hidden; 
+}
+
+.carousel-wrapper {
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex; 
+    transition: transform 0.3s ease-in-out; 
+}
+
+.carousel-slide {
+    min-width: calc(100% / 4); /* Exibe 4 slides por vez (mais parecido com Viki) */
+    box-sizing: border-box; 
+    padding: 10px; /* Espaçamento entre os cards */
+    flex-shrink: 0; 
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6); /* Fundo escuro para destacar no carrossel */
+    color: #ffffff; 
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 10; 
+    transition: background-color 0.2s;
+    font-size: 1.2em;
+    /* Estilo para setas desabilitadas */
+    opacity: 0.8;
+}
+
+.carousel-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.carousel-button:hover:not(:disabled) {
+    background: var(--cor-primaria); /* Laranja no hover */
+}
+
+.carousel-button.prev {
+    left: -20px; /* Posiciona um pouco para fora do container para ser mais visível */
+}
+
+.carousel-button.next {
+    right: -20px;
+}
+
+/* --- RESPONSIVIDADE DO CARROSSEL --- */
+@media (max-width: 1200px) {
+    .carousel-slide {
+        min-width: calc(100% / 3); /* 3 slides */
+    }
+}
+@media (max-width: 850px) {
+    .carousel-slide {
+        min-width: calc(100% / 2); /* 2 slides */
+    }
+}
+@media (max-width: 600px) {
+    .carousel-slide {
+        min-width: 100%; /* 1 slide */
+        padding: 5px;
+    }
+    .carousel-button.prev { left: 0px; }
+    .carousel-button.next { right: 0px; }
+}
